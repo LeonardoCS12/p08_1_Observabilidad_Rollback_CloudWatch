@@ -23,7 +23,7 @@ echo "🔍 Leyendo variables de infraestructura desde Terraform..."
 cd "$INFRA_DIR"
 TF_JSON=$(terraform output -json)
 
-AWS_REGION=$(echo "$TF_JSON" | jq -r '.aws_region.value // "us-east-1"')
+AWS_REGION=$(echo "$TF_JSON" | jq -r '.aws_region.value // "us-east-2"')
 ECR_REGISTRY=$(echo "$TF_JSON" | jq -r '.ecr_registry_url.value // empty')
 BACKEND_ECR_REPO=$(echo "$TF_JSON" | jq -r '.ecr_backend_repository_url.value // empty')
 FRONTEND_ECR_REPO=$(echo "$TF_JSON" | jq -r '.ecr_frontend_repository_url.value // empty')

@@ -85,7 +85,7 @@ terraform {
   backend "s3" {
     bucket         = "<NOMBRE_DEL_BUCKET_GENERADO>"
     key            = "main/terraform.tfstate"
-    region         = "us-east-1"
+    region         = "us-east-2"
     dynamodb_table = "calculadora-terraform-locks"
     encrypt        = true
   }

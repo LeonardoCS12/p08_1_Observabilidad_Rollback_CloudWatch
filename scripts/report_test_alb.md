@@ -14,7 +14,7 @@ Este reporte documenta las pruebas de carga, concurrencia y distribución de tr�
 | :--- | :--- |
 | **Veredicto General** | 🟢 **SUPERADO / SALUDABLE** |
 | **ALB Endpoint / URL** | `http://127.0.0.1:9999` |
-| **Región AWS** | `us-east-1` |
+| **Región AWS** | `us-east-2` |
 | **Auto Scaling Group** | `Detectado en AWS` |
 | **Peticiones Totales por Test** | **50** |
 | **Nivel de Concurrencia** | **5** hilos concurrentes |

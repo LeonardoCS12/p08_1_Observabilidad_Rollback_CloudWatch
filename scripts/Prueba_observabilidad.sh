@@ -34,7 +34,7 @@ INFRA_DIR="${ROOT_DIR}/infra/main"
 
 # Valores por defecto
 ALB_URL=""
-AWS_REGION="us-east-1"
+AWS_REGION="us-east-2"
 CODEDEPLOY_APP="mi-app"
 CODEDEPLOY_GROUP="produccion"
 TARGET_GROUP_ARN=""
@@ -67,7 +67,7 @@ usage() {
   echo ""
   echo -e "${BOLD}Opciones:${NC}"
   echo "  -u, --url <URL>              URL base o DNS del ALB (ej. http://mi-alb.amazonaws.com)"
-  echo "  -r, --region <REGION>        Región de AWS (default: us-east-1 o detectada)"
+  echo "  -r, --region <REGION>        Región de AWS (default: us-east-2 o detectada)"
   echo "  -a, --app <APP>              Nombre de aplicación CodeDeploy (default: mi-app)"
   echo "  -g, --group <GROUP>          Nombre de Deployment Group CodeDeploy (default: produccion)"
   echo "  -t, --target-group <ARN>     ARN del Target Group de ALB"
@@ -176,7 +176,7 @@ if [ -d "$INFRA_DIR" ]; then
     if TF_JSON=$(terraform output -json 2>/dev/null); then
       [ -z "$ALB_URL" ] && ALB_URL=$(echo "$TF_JSON" | jq -r '.alb_dns_name.value // empty' | sed 's|^|http://|')
       [ -z "$TARGET_GROUP_ARN" ] && TARGET_GROUP_ARN=$(echo "$TF_JSON" | jq -r '.target_group_arn.value // empty')
-      [ "$AWS_REGION" == "us-east-1" ] && AWS_REGION=$(echo "$TF_JSON" | jq -r '.aws_region.value // "us-east-1"')
+      [ "$AWS_REGION" == "us-east-2" ] && AWS_REGION=$(echo "$TF_JSON" | jq -r '.aws_region.value // "us-east-2"')
       [ "$CODEDEPLOY_APP" == "mi-app" ] && CODEDEPLOY_APP=$(echo "$TF_JSON" | jq -r '.codedeploy_app_name.value // "mi-app"')
       [ "$CODEDEPLOY_GROUP" == "produccion" ] && CODEDEPLOY_GROUP=$(echo "$TF_JSON" | jq -r '.codedeploy_deployment_group_name.value // "produccion"')
       [ "$DASHBOARD_NAME" == "gh-miAppEstado" ] && DASHBOARD_NAME=$(echo "$TF_JSON" | jq -r '.cloudwatch_dashboard_name.value // "gh-miAppEstado"')

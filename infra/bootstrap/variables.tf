@@ -5,13 +5,13 @@
 variable "aws_region" {
   type        = string
   description = "Región de AWS donde se alojarán el bucket S3 y la tabla DynamoDB"
-  default     = "us-east-1"
+  default     = "us-east-2"
 }
 
 variable "project_name" {
   type        = string
   description = "Nombre base del proyecto para identificar los recursos"
-  default     = "calculadora"
+  default     = "calcha"
 }
 
 variable "environment" {
@@ -23,7 +23,7 @@ variable "environment" {
 variable "state_bucket_name" {
   type        = string
   description = "Nombre específico para el bucket S3 del estado remoto. Si se deja vacío, se generará uno aleatorio único con prefijo {project_name}-terraform-state-{random}."
-  default     = "infraestructura-calculadora-terraform-state"
+  default     = "calcha-tfstate-336540709630"
 }
 
 variable "state_bucket_force_destroy" {

@@ -30,7 +30,7 @@ NUM_REQUESTS=200
 CONCURRENCY=10
 TIMEOUT_SEC=5
 OUTPUT_FILE="${ROOT_DIR}/report_test_alb.md"
-AWS_REGION="us-east-1"
+AWS_REGION="us-east-2"
 TARGET_GROUP_ARN=""
 ASG_NAME=""
 SKIP_AUTH=false
@@ -51,14 +51,14 @@ usage() {
   echo -e "${BOLD}Uso:${NC} $0 [opciones]"
   echo ""
   echo -e "${BOLD}Opciones:${NC}"
-  echo "  -u, --url <URL>            URL base o DNS del ALB (ej. http://calculadora-alb-123.us-east-1.elb.amazonaws.com)"
+  echo "  -u, --url <URL>            URL base o DNS del ALB (ej. http://calculadora-alb-123.us-east-2.elb.amazonaws.com)"
   echo "  -g, --target-group <ARN>   ARN del Target Group de AWS ALB"
   echo "      --asg-name <NAME>      Nombre del Auto Scaling Group de AWS"
   echo "  -n, --requests <NUM>       Número total de peticiones por prueba de carga (default: 200)"
   echo "  -c, --concurrency <NUM>    Número de peticiones concurrentes / hilos (default: 10)"
   echo "  -t, --timeout <SEC>        Tiempo límite de espera por petición en segundos (default: 5)"
   echo "  -o, --output <FILE>        Ruta del archivo de reporte Markdown (default: report_test_alb.md)"
-  echo "  -r, --region <REGION>      Región de AWS (default: us-east-1 o detectada de Terraform)"
+  echo "  -r, --region <REGION>      Región de AWS (default: us-east-2 o detectada de Terraform)"
   echo "  --skip-auth                Omitir pruebas de endpoints autenticados con JWT"
   echo "  -h, --help                 Mostrar esta ayuda"
   echo ""

@@ -5,13 +5,13 @@
 variable "aws_region" {
   description = "Región de AWS donde se desplegarán todos los recursos"
   type        = string
-  default     = "us-east-1"
+  default     = "us-east-2"
 }
 
 variable "project_name" {
   description = "Prefijo/nombre común para identificar todos los recursos del proyecto"
   type        = string
-  default     = "calculadora"
+  default     = "calcha"
 }
 
 variable "environment" {
